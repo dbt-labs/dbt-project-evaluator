@@ -34,8 +34,8 @@ single_use_resources as (
 -- all cases where one of the parent's direct children (child) is ALSO the direct child of ANOTHER one of the parent's direct childen (parent_and_child)
 triad_relationships as (
     select 
-        rejoined.parent,
-        rejoined.child,
+        rejoined.parent AS parent,
+        rejoined.child AS child,
         direct_child.parent as parent_and_child,
         direct_child.parent_id as parent_and_child_id
     from rejoined
